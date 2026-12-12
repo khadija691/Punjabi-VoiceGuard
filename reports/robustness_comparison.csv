@@ -1,0 +1,61 @@
+experiment,seconds,condition,model,test_count,accuracy,f1,coverage,accepted_count
+tts,5,Clean,RNN + LSTM,22,0.8181818181818182,0.8,,
+tts,5,Clean,CNN + Attention,22,1.0,1.0,,
+tts,5,Clean,TCN,22,1.0,1.0,,
+tts,5,Clean,CNN + RNN,22,1.0,1.0,,
+tts,5,Clean,Unanimous screening,22,1.0,,0.7727272727272727,17.0
+tts,5,Noise (15 dB SNR),RNN + LSTM,22,0.7272727272727273,0.6666666666666666,,
+tts,5,Noise (15 dB SNR),CNN + Attention,22,0.5454545454545454,0.16666666666666666,,
+tts,5,Noise (15 dB SNR),TCN,22,0.5,0.0,,
+tts,5,Noise (15 dB SNR),CNN + RNN,22,0.6363636363636364,0.42857142857142855,,
+tts,5,Noise (15 dB SNR),Unanimous screening,22,0.8181818181818182,,0.5,11.0
+tts,5,Telephone-like bandpass,RNN + LSTM,22,0.6363636363636364,0.42857142857142855,,
+tts,5,Telephone-like bandpass,CNN + Attention,22,0.5,0.0,,
+tts,5,Telephone-like bandpass,TCN,22,0.5,0.0,,
+tts,5,Telephone-like bandpass,CNN + RNN,22,0.7727272727272727,0.7058823529411765,,
+tts,5,Telephone-like bandpass,Unanimous screening,22,0.8461538461538461,,0.5909090909090909,13.0
+tts,10,Clean,RNN + LSTM,22,0.8636363636363636,0.8571428571428571,,
+tts,10,Clean,CNN + Attention,22,1.0,1.0,,
+tts,10,Clean,TCN,22,1.0,1.0,,
+tts,10,Clean,CNN + RNN,22,1.0,1.0,,
+tts,10,Clean,Unanimous screening,22,,,0.0,0.0
+tts,10,Noise (15 dB SNR),RNN + LSTM,22,0.5454545454545454,0.6153846153846154,,
+tts,10,Noise (15 dB SNR),CNN + Attention,22,0.5,0.0,,
+tts,10,Noise (15 dB SNR),TCN,22,0.5,0.0,,
+tts,10,Noise (15 dB SNR),CNN + RNN,22,0.8636363636363636,0.88,,
+tts,10,Noise (15 dB SNR),Unanimous screening,22,,,0.0,0.0
+tts,10,Telephone-like bandpass,RNN + LSTM,22,0.6363636363636364,0.42857142857142855,,
+tts,10,Telephone-like bandpass,CNN + Attention,22,0.5,0.0,,
+tts,10,Telephone-like bandpass,TCN,22,0.5,0.0,,
+tts,10,Telephone-like bandpass,CNN + RNN,22,0.7272727272727273,0.625,,
+tts,10,Telephone-like bandpass,Unanimous screening,22,,,0.0,0.0
+tts,15,Clean,RNN + LSTM,4,0.75,0.6666666666666666,,
+tts,15,Clean,CNN + Attention,4,1.0,1.0,,
+tts,15,Clean,TCN,4,1.0,1.0,,
+tts,15,Clean,CNN + RNN,4,0.5,0.0,,
+tts,15,Clean,Unanimous screening,4,,,0.0,0.0
+tts,15,Noise (15 dB SNR),RNN + LSTM,4,0.5,0.0,,
+tts,15,Noise (15 dB SNR),CNN + Attention,4,1.0,1.0,,
+tts,15,Noise (15 dB SNR),TCN,4,0.5,0.0,,
+tts,15,Noise (15 dB SNR),CNN + RNN,4,0.25,0.0,,
+tts,15,Noise (15 dB SNR),Unanimous screening,4,,,0.0,0.0
+tts,15,Telephone-like bandpass,RNN + LSTM,4,0.75,0.6666666666666666,,
+tts,15,Telephone-like bandpass,CNN + Attention,4,0.5,0.0,,
+tts,15,Telephone-like bandpass,TCN,4,0.5,0.0,,
+tts,15,Telephone-like bandpass,CNN + RNN,4,0.5,0.0,,
+tts,15,Telephone-like bandpass,Unanimous screening,4,,,0.0,0.0
+tts_augmented,5,Clean,RNN + LSTM,22,0.9090909090909091,0.9090909090909091,,
+tts_augmented,5,Clean,CNN + Attention,22,1.0,1.0,,
+tts_augmented,5,Clean,TCN,22,1.0,1.0,,
+tts_augmented,5,Clean,CNN + RNN,22,1.0,1.0,,
+tts_augmented,5,Clean,Unanimous screening,22,1.0,,0.9090909090909091,20.0
+tts_augmented,5,Noise (15 dB SNR),RNN + LSTM,22,1.0,1.0,,
+tts_augmented,5,Noise (15 dB SNR),CNN + Attention,22,1.0,1.0,,
+tts_augmented,5,Noise (15 dB SNR),TCN,22,1.0,1.0,,
+tts_augmented,5,Noise (15 dB SNR),CNN + RNN,22,0.9545454545454546,0.9565217391304348,,
+tts_augmented,5,Noise (15 dB SNR),Unanimous screening,22,1.0,,0.9545454545454546,21.0
+tts_augmented,5,Telephone-like bandpass,RNN + LSTM,22,0.9545454545454546,0.9523809523809523,,
+tts_augmented,5,Telephone-like bandpass,CNN + Attention,22,1.0,1.0,,
+tts_augmented,5,Telephone-like bandpass,TCN,22,1.0,1.0,,
+tts_augmented,5,Telephone-like bandpass,CNN + RNN,22,1.0,1.0,,
+tts_augmented,5,Telephone-like bandpass,Unanimous screening,22,1.0,,0.9545454545454546,21.0

@@ -1,0 +1,125 @@
+[
+  {
+    "seconds": 5,
+    "condition": "Clean",
+    "model": "RNN + LSTM",
+    "test_count": 22,
+    "accuracy": 0.9090909090909091,
+    "f1": 0.9090909090909091
+  },
+  {
+    "seconds": 5,
+    "condition": "Clean",
+    "model": "CNN + Attention",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Clean",
+    "model": "TCN",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Clean",
+    "model": "CNN + RNN",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Clean",
+    "model": "Unanimous screening",
+    "test_count": 22,
+    "coverage": 0.9090909090909091,
+    "accuracy": 1.0,
+    "accepted_count": 20
+  },
+  {
+    "seconds": 5,
+    "condition": "Noise (15 dB SNR)",
+    "model": "RNN + LSTM",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Noise (15 dB SNR)",
+    "model": "CNN + Attention",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Noise (15 dB SNR)",
+    "model": "TCN",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Noise (15 dB SNR)",
+    "model": "CNN + RNN",
+    "test_count": 22,
+    "accuracy": 0.9545454545454546,
+    "f1": 0.9565217391304348
+  },
+  {
+    "seconds": 5,
+    "condition": "Noise (15 dB SNR)",
+    "model": "Unanimous screening",
+    "test_count": 22,
+    "coverage": 0.9545454545454546,
+    "accuracy": 1.0,
+    "accepted_count": 21
+  },
+  {
+    "seconds": 5,
+    "condition": "Telephone-like bandpass",
+    "model": "RNN + LSTM",
+    "test_count": 22,
+    "accuracy": 0.9545454545454546,
+    "f1": 0.9523809523809523
+  },
+  {
+    "seconds": 5,
+    "condition": "Telephone-like bandpass",
+    "model": "CNN + Attention",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Telephone-like bandpass",
+    "model": "TCN",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Telephone-like bandpass",
+    "model": "CNN + RNN",
+    "test_count": 22,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  {
+    "seconds": 5,
+    "condition": "Telephone-like bandpass",
+    "model": "Unanimous screening",
+    "test_count": 22,
+    "coverage": 0.9545454545454546,
+    "accuracy": 1.0,
+    "accepted_count": 21
+  }
+]

@@ -1,0 +1,5 @@
+path,label,group
+real/consented_001.wav,real,recording_001
+fake/consented_001_rvc.wav,fake,recording_001
+real/consented_002.wav,real,recording_002
+fake/consented_002_rvc.wav,fake,recording_002
