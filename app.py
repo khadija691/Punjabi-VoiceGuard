@@ -18,11 +18,11 @@ torch.set_num_threads(2)
 st.markdown('''<style>.block-container {max-width:1250px;padding-top:2rem} [data-testid="stMetric"] {border:1px solid #334155;border-radius:12px;padding:14px} .stTabs [data-baseweb="tab-list"] {gap:14px} </style>''',unsafe_allow_html=True)
 st.title('Punjabi VoiceGuard  /  Research Lab')
 st.caption('WESTERN PUNJABI • AUDIO AUTHENTICITY SCREENING • ML & CYBERSECURITY')
-files=list((ROOT/'models').glob('*/*.pt'))
-if not files: st.error('No checkpoints found. Follow README.md.');st.stop()
-modes=sorted({p.parent.name for p in files}); mode=st.radio('Experiment',modes,index=modes.index('tts_augmented') if 'tts_augmented' in modes else 0,horizontal=True,format_func=lambda x:{'tts':'Original TTS baseline','tts_augmented':'Augmented TTS baseline (5 s)','rvc':'RVC research experiment'}.get(x,x))
-if mode.startswith('tts'):st.warning(LIMITATION)
-else:st.info('RVC research mode. Results depend on consented data and independent evaluation; scores are not proof.')
+# Use only the original TTS baseline checkpoints.
+mode='tts'
+files=list((ROOT/'models'/mode).glob('*.pt'))
+if not files: st.error('Original TTS checkpoints not found. Follow README.md.');st.stop()
+st.warning(LIMITATION)
 @st.cache_resource
 def checkpoint(path,mtime):return load_checkpoint(path)
 def models_for(seconds):
@@ -115,16 +115,6 @@ with tab3:
         idx=st.selectbox('Inspect experiment',range(len(results)),format_func=lambda i:f"{results[i]['name']} | {results[i]['seconds']} seconds")
         r=results[idx];hist=pd.DataFrame(r['history']).set_index('epoch');a,b=st.columns(2);a.markdown('Training & validation accuracy');a.line_chart(hist[['train_accuracy','val_accuracy']]);b.markdown('Training & validation loss');b.line_chart(hist[['train_loss','val_loss']]);st.markdown('Confusion matrix (rows = actual, columns = predicted)');st.dataframe(pd.DataFrame(r['metrics']['confusion_matrix'],index=['Actual real','Actual fake'],columns=['Predicted real','Predicted fake']),use_container_width=True)
         st.download_button('Download measured metrics CSV',df.to_csv(index=False),'metrics.csv','text/csv')
-    audit_path=ROOT/'reports'/f'{mode}_robustness.json'
-    if audit_path.exists():
-        st.subheader('Controlled robustness audit')
-        audit=pd.DataFrame(json.loads(audit_path.read_text()));a=audit
-        individual=a[a['model']!='Unanimous screening'].copy();individual['Accuracy (%)']=(100*individual['accuracy']).round(2)
-        st.dataframe(individual[['seconds','condition','model','test_count','Accuracy (%)']],hide_index=True,use_container_width=True)
-        consensus=a[a['model']=='Unanimous screening'].copy();consensus['Accepted accuracy (%)']=(100*consensus['accuracy']).round(2);consensus['Coverage (%)']=(100*consensus['coverage']).round(2)
-        st.dataframe(consensus[['seconds','condition','test_count','accepted_count','Coverage (%)','Accepted accuracy (%)']],hide_index=True,use_container_width=True)
-        st.caption('Same reconstructed held-out TTS split, with deterministic noise and telephone-like bandpass. Augmented results are development comparisons on the previously used test set, not fresh independent validation. Accepted accuracy excludes inconclusive cases; coverage gives the fraction accepted.')
-    if mode=='tts_augmented':st.info('Augmented mode uses the same 114 original 5-second training clips plus 228 noise/bandwidth views. These are not additional independent recordings.')
     st.subheader('Reference paper: reported Urdu accuracy (%)')
     st.dataframe(pd.DataFrame({'Model':NAMES,'5 s':[97.78,98.89,70,92.20],'10 s':[98.89,92.22,83.33,98.89],'15 s':[98.33,93.33,77.78,93.33]}),hide_index=True,use_container_width=True)
     st.caption('Reference only. Different dataset and fake generator, so these are not directly comparable performance claims.')
@@ -134,5 +124,4 @@ with tab4:
     st.table(pd.DataFrame({'Model':NAMES,'Role':['Learn sequential speech patterns using RNN and LSTM (8 units each)','Find local patterns, then weight important frames with attention','Learn temporal patterns through dilated causal convolutions and residual connections','Find local patterns with CNN, then process sequence with RNN (8 units)']}))
     st.markdown('**Training:** Adam, binary cross-entropy, 20 epochs by default, dropout 0.2 (5 s) or 0.3 (10/15 s). Approximate 70/15/15 group split. Group sizes and class balancing affect exact counts. No audio from the same source recording is intentionally shared within an experiment. Distinct speakers across recordings are not guaranteed.')
     st.markdown('**Cybersecurity context:** Voice spoofing detection is useful for fraud triage, identity impersonation and audio evidence review. A model result is not proof of authenticity. Verify suspicious recordings independently.')
-    st.markdown('**Augmented extension:** The 5-second model family was retrained for 20 epochs using noise and telephone-bandwidth transformations of training clips only. It is a separate extension, not a setting reported in the paper.')
     st.markdown('**Reference:** Ahmad et al., IEEE Access, 2025, DOI: 10.1109/ACCESS.2025.3571293. See README for differences and replication requirements.')
